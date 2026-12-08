@@ -1,0 +1,1126 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <script>document.documentElement.classList.add('js');</script>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#0073C3">
+    <meta name="description" content="Galpões industriais e logísticos para alugar ou comprar em São Paulo, Guarulhos e região. SP Imóveis Industriais, desde 2011.">
+    <title>SP Imóveis Industriais — Encontre seu próximo galpão</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600&family=Montserrat:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light;
+        --sp-blue: #0073c3;
+        --sp-blue-deep: #0d47a1;
+        --sp-white: #fff;
+        --sp-ink: #424242;
+        --page-gutter: clamp(24px, 4.2vw, 72px);
+        --hero-notch-surface: var(--sp-blue);
+      }
+
+      * { box-sizing: border-box; }
+
+      html {
+        min-width: 320px;
+        background: var(--sp-blue);
+        scroll-behavior: smooth;
+        scroll-padding-top: 24px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      html::-webkit-scrollbar { width: 0; height: 0; }
+
+      /* Barra de rolagem própria: fio branco fino à direita */
+      .page-scroll {
+        position: fixed;
+        top: 8px;
+        right: 7px;
+        bottom: 8px;
+        z-index: 60;
+        width: 3px;
+        opacity: 0;
+        cursor: pointer;
+        touch-action: none;
+        transition: opacity 0.35s ease;
+      }
+
+      /* Área de toque mais larga que o fio */
+      .page-scroll::after {
+        content: "";
+        position: absolute;
+        inset: 0 -8px;
+      }
+
+      .page-scroll.is-visible { opacity: 1; }
+
+      .page-scroll__thumb {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 60px;
+        border-radius: 999px;
+        background: rgba(255, 255, 255, 0.94);
+        box-shadow: 0 0 0 1px rgba(13, 71, 161, 0.12), 0 0 8px rgba(9, 32, 54, 0.2);
+        will-change: transform, height;
+        transition: background 0.2s ease;
+      }
+
+      .page-scroll:hover .page-scroll__thumb,
+      .page-scroll.is-dragging .page-scroll__thumb {
+        background: #fff;
+      }
+
+      @media (max-width: 620px) {
+        .page-scroll { right: 5px; width: 2.5px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .page-scroll { transition: none; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+
+      body {
+        margin: 0;
+        color: var(--sp-white);
+        font-family: "Montserrat", Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      a { color: inherit; }
+
+      .clip-defs { position: absolute; width: 0; height: 0; overflow: hidden; }
+
+      .hero {
+        position: relative;
+        isolation: isolate;
+        display: flex;
+        min-height: max(680px, 100svh);
+        overflow: hidden;
+        align-items: center;
+        background: #25445a;
+      }
+
+      .hero__photo,
+      .hero__shade,
+      .hero__blue {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+      }
+
+      .hero__photo {
+        z-index: -3;
+        background-color: #294b63;
+        background-image: url("./hero-galpao.png");
+        background-position: center right;
+        background-size: cover;
+      }
+
+      .hero__shade {
+        z-index: -2;
+        background: linear-gradient(90deg, rgba(5, 35, 57, 0.08) 35%, rgba(5, 27, 45, 0.26) 100%);
+      }
+
+      .hero__blue {
+        z-index: -1;
+        right: auto;
+        width: 100%;
+        background: var(--sp-blue);
+        clip-path: url(#hero-blue-edge);
+        -webkit-clip-path: url(#hero-blue-edge);
+        filter: drop-shadow(10px 0 16px rgba(5, 35, 57, 0.18));
+      }
+
+      .site-header {
+        position: absolute;
+        z-index: 3;
+        top: 0;
+        left: 0;
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        align-items: center;
+        padding: 25px var(--page-gutter);
+      }
+
+      .brand { display: inline-flex; align-items: center; align-self: center; }
+
+      .brand img {
+        display: block;
+        width: clamp(140px, 15vw, 205px);
+        height: auto;
+      }
+
+      .header-actions {
+        display: flex;
+        align-items: center;
+        gap: clamp(20px, 3vw, 44px);
+      }
+
+      .header-phone {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+      }
+
+      .phone-mark {
+        display: grid;
+        width: 24px;
+        height: 24px;
+        place-items: center;
+        border: 1px solid rgba(255, 255, 255, 0.74);
+        border-radius: 50%;
+        font-size: 11px;
+      }
+
+      .phone-mark svg { width: 13px; height: 13px; }
+
+      .menu { position: relative; }
+
+      .menu summary {
+        display: grid;
+        width: 52px;
+        height: 52px;
+        cursor: pointer;
+        list-style: none;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--sp-blue);
+        transition: background-color 180ms ease, transform 180ms ease;
+      }
+
+      .menu summary::-webkit-details-marker { display: none; }
+      .menu summary:hover { background: var(--sp-blue-deep); }
+      .menu summary:focus-visible,
+      .cta:focus-visible,
+      .text-link:focus-visible,
+      .menu a:focus-visible { outline: 3px solid #fff; outline-offset: 4px; }
+
+      .menu-icon,
+      .menu-icon::before,
+      .menu-icon::after {
+        display: block;
+        width: 20px;
+        height: 2px;
+        border-radius: 2px;
+        background: #fff;
+        content: "";
+        transition: transform 180ms ease;
+      }
+
+      .menu-icon { position: relative; }
+      .menu-icon::before { position: absolute; transform: translateY(-6px); }
+      .menu-icon::after { position: absolute; transform: translateY(6px); }
+      .menu[open] .menu-icon { background: transparent; }
+      .menu[open] .menu-icon::before { transform: rotate(45deg); }
+      .menu[open] .menu-icon::after { transform: rotate(-45deg); }
+
+      .menu-panel {
+        position: absolute;
+        top: calc(100% + 14px);
+        right: 0;
+        display: grid;
+        min-width: 220px;
+        gap: 4px;
+        padding: 10px;
+        border: 1px solid rgba(255, 255, 255, 0.5);
+        border-radius: 14px;
+        background: rgba(7, 54, 91, 0.96);
+        box-shadow: 0 14px 36px rgba(7, 36, 57, 0.22);
+      }
+
+      .menu-panel a {
+        padding: 12px 14px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .menu-panel a:hover { background: rgba(255, 255, 255, 0.14); }
+
+      .hero-copy {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        margin-top: 0;
+        padding: 128px var(--page-gutter) 80px;
+        transform: translateY(36px);
+      }
+
+      .eyebrow {
+        display: block;
+        margin: 0 0 24px 5px;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }h1 {
+        max-width: calc(62vw - 2 * var(--page-gutter) - 32px);
+        margin: 0;
+        font-family: "DM Sans", sans-serif;
+        font-size: clamp(32px, 3.5vw, 66px);
+        font-weight: 700;
+        letter-spacing: -0.025em;
+        line-height: 0.98;
+        text-transform: uppercase;
+      }
+
+      h1 span { display: block; white-space: nowrap; }
+
+      .hero-bottom {
+        display: flex;
+        max-width: 460px;
+        align-items: flex-start;
+        flex-direction: column;
+        gap: 18px;
+        margin: 26px 0 0 5px;
+      }
+
+      .hero-bottom p {
+        max-width: 460px;
+        margin: 0;
+        color: rgba(255, 255, 255, 0.94);
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.7;
+      }
+
+      .scroll-cue {
+        position: absolute;
+        z-index: 2;
+        bottom: clamp(44px, 6.5vh, 88px);
+        left: var(--page-gutter);
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 10px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        text-decoration: none;
+        text-transform: uppercase;
+        transition: color 0.3s ease;
+      }
+
+      .scroll-cue:hover,
+      .scroll-cue:focus-visible { color: var(--sp-white); }
+
+      .scroll-cue svg {
+        display: block;
+        width: 15px;
+        height: 15px;
+        animation: cue-bob 2s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+      }
+
+      @keyframes cue-bob {
+        0%, 100% { transform: translateY(-2px); }
+        50% { transform: translateY(3px); }
+      }
+
+      @media (max-width: 1100px) {
+        .scroll-cue { display: none; }
+      }
+
+      .cta {
+        --cta-height: 52px;
+        position: relative;
+        display: inline-flex;
+        height: var(--cta-height);
+        flex: 0 0 auto;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+        padding: 0 calc(var(--cta-height) + 4px) 0 24px;
+        border: 1px solid #fff;
+        border-radius: 999px;
+        background: #fff;
+        color: #0a0a0a;
+        font-family: "Manrope", system-ui, sans-serif;
+        font-size: 15.5px;
+        font-weight: 500;
+        line-height: 1.5;
+        text-decoration: none;
+        transition: padding 0.5s cubic-bezier(0.4, 0, 0.2, 1), background 0.3s, border-color 0.3s;
+      }
+
+      .cta:hover {
+        padding: 0 24px 0 calc(var(--cta-height) + 4px);
+        border-color: #e8eeff;
+        background: #e8eeff;
+      }
+      .cta-arrow {
+        position: absolute;
+        top: 4px;
+        right: 4px;
+        display: grid;
+        width: calc(var(--cta-height) - 10px);
+        height: calc(var(--cta-height) - 10px);
+        place-items: center;
+        border-radius: 50%;
+        background: linear-gradient(180deg, #5b8dff, #0050ff);
+        color: #fff;
+        transition: right 0.5s cubic-bezier(0.4, 0, 0.2, 1), transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+      }
+      .cta:hover .cta-arrow { right: calc(100% - var(--cta-height) + 4px); transform: rotate(45deg); }
+      .cta-arrow svg { display: block; width: 16px; height: 16px; }
+      @media (max-width: 1100px) {
+        .hero { min-height: max(690px, 100svh); }
+        .hero-copy { transform: none; }
+        .hero__blue { width: 100%; }
+        h1 { max-width: calc(62vw - 2 * var(--page-gutter) - 32px); font-size: clamp(46px, 5.2vw, 58px); }
+        h1 span { white-space: normal; }
+        .hero-bottom { align-items: flex-start; flex-direction: column; gap: 20px; }
+      }
+
+      @media (max-width: 620px) {
+        :root { --page-gutter: 22px; }
+        .hero { --hero-notch-surface: #005391; }
+        .hero { min-height: max(760px, 100svh); align-items: flex-end; }
+        .hero__shade { background: linear-gradient(180deg, rgba(8, 39, 61, 0.18) 0%, rgba(8, 39, 61, 0.72) 100%); }
+        .hero__blue {
+          top: 0;
+          width: 100%;
+          height: 100%;
+          background: linear-gradient(180deg, rgba(0, 115, 195, 0.82) 0%, rgba(0, 115, 195, 0.78) 48%, rgba(0, 83, 145, 0.9) 100%);
+          clip-path: none;
+          -webkit-clip-path: none;
+          filter: none;
+        }
+        .site-header { padding-top: 19px; }
+        .brand img { width: 138px; }
+        .header-actions { gap: 14px; }
+        .header-phone { gap: 7px; font-size: 0; }
+        .phone-mark { width: 40px; height: 40px; font-size: 13px; }
+        .menu summary { width: 44px; height: 44px; }
+        .hero-copy { margin: 0; padding: 0 var(--page-gutter) 112px; }
+        .hero-bottom { margin-top: 26px; }
+        .eyebrow { margin: 0 0 21px 2px; font-size: 9px; letter-spacing: 0.07em; }
+h1 { max-width: none; font-size: clamp(38px, 10.8vw, 50px); letter-spacing: -0.035em; line-height: 0.96; }
+        h1 span { white-space: normal; }
+        h1 span:last-child { max-width: none; }
+        .hero-bottom { gap: 17px; margin: 24px 0 0 2px; }
+        .hero-bottom p { max-width: 350px; font-size: 13px; line-height: 1.65; }
+        .cta { min-height: 52px; padding: 0 54px 0 18px; font-size: 13px; }
+      }
+
+      @media (max-width: 370px) {
+        .header-phone { display: none; }
+        h1 { font-size: 45px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { scroll-behavior: auto !important; transition-duration: 0.01ms !important; }
+        .js .reveal-text { opacity: 1; }
+      }
+
+      /* ---------- Seção de caminhos (painel branco) ---------- */
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0 0 0 0);
+        white-space: nowrap;
+        border: 0;
+      }
+
+      .showcase {
+        position: relative;
+        z-index: 2;
+        padding: 0 clamp(12px, 2vw, 24px) clamp(56px, 7vw, 104px);
+        background: var(--sp-blue);
+        scroll-margin-top: clamp(32px, 6vh, 88px);
+      }
+
+      .showcase__panel {
+        width: min(84vw, 1560px);
+        margin: -14px auto 0;
+        padding: clamp(44px, 5vw, 84px) clamp(26px, 4.2vw, 76px) clamp(44px, 4.6vw, 76px);
+        border-radius: clamp(28px, 3vw, 56px);
+        background: var(--sp-white);
+        color: #0e1a24;
+        box-shadow: 0 44px 90px rgba(4, 34, 58, 0.26);
+      }
+
+      .showcase__inner { width: min(100%, 1040px); margin-inline: auto; }
+
+      .showcase__eyebrow {
+        margin: 0 0 14px;
+        color: var(--sp-blue);
+        font-family: "Manrope", system-ui, sans-serif;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.16em;
+        line-height: 1.4;
+        text-transform: uppercase;
+      }
+
+      .showcase__title {
+        position: relative;
+        margin: 0;
+        font-family: "DM Sans", sans-serif;
+        font-size: clamp(30px, 3.5vw, 54px);
+        font-weight: 700;
+        letter-spacing: -0.03em;
+        line-height: 1.06;
+      }
+
+      .showcase__ghost { visibility: hidden; }
+
+      /* Revelação por bloco (linha coberta por uma barra que passa) */
+      .js .reveal-text { opacity: 0; }
+
+      .reveal-block {
+        position: absolute;
+        z-index: 2;
+        display: block;
+        pointer-events: none;
+        transform: scaleX(0);
+        transform-origin: left center;
+        will-change: transform;
+      }
+
+      .hero h1 { position: relative; }
+
+      /* Palavra em rotação dentro de bloco branco */
+      .rotator {
+        position: relative;
+        display: inline-block;
+        margin-left: 0.08em;
+        border-radius: 0.12em;
+        background: var(--sp-white);
+        color: var(--sp-blue);
+        line-height: 1;
+        vertical-align: baseline;
+        transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+
+      .rotator__ghost {
+        display: block;
+        padding: 0.2em 0.18em;
+        visibility: hidden;
+        white-space: nowrap;
+      }
+
+      .rotator__mask {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+      }
+
+      .rotator__stack { position: absolute; inset: 0; }
+
+      .rotator__word {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        transform: translateY(-50%);
+        text-align: center;
+        white-space: nowrap;
+        line-height: 1;
+      }
+
+      .rotator__word .ch {
+        display: inline-block;
+        transform: translateY(135%);
+        transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+        transition-delay: calc(var(--enter, 0ms) + var(--i, 0) * 25ms);
+      }
+
+      .rotator__word.is-active .ch { transform: translateY(0); }
+
+      .rotator__word.is-out .ch {
+        transform: translateY(-140%);
+        transition-duration: 0.45s;
+        transition-delay: calc(var(--i, 0) * 25ms);
+      }
+
+      .rotator__word.is-reset .ch { transition: none; }
+
+      .showcase__paths {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: clamp(20px, 2.6vw, 36px);
+        margin: clamp(28px, 3.2vw, 44px) 0 0;
+      }
+
+      .path-card {
+        display: flex;
+        min-width: 0;
+        flex-direction: column;
+        color: #0e1a24;
+        text-decoration: none;
+        outline: none;
+        transition: transform 0.3s ease;
+      }
+
+      .path-card:hover { transform: translateY(-4px); }
+      .path-card:focus-visible { border-radius: 26px; outline: 2px solid var(--sp-blue); outline-offset: 6px; }
+
+      .path-cover { position: relative; aspect-ratio: 4 / 3; }
+
+      .path-frame {
+        position: absolute;
+        inset: 0;
+        overflow: hidden;
+        border-radius: 24px;
+        background: #dce6ee;
+      }
+
+      .path-frame img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        transition: filter 0.5s ease, transform 0.5s ease;
+      }
+
+      .path-card:hover .path-frame img { transform: scale(1.04); }
+
+      .path-card--whatsapp .path-frame img { object-position: 32% center; filter: grayscale(1); }
+
+      .path-card--whatsapp:hover .path-frame img,
+      .path-card--whatsapp:focus-visible .path-frame img { filter: grayscale(0); }
+
+      .path-card--listings .path-frame img { object-position: 78% center; }
+
+      .path-badge {
+        position: absolute;
+        z-index: 1;
+        top: 14px;
+        left: 50%;
+        transform: translateX(-50%);
+        padding: 5px 9px;
+        border: 1px solid rgba(255, 255, 255, 0.45);
+        border-radius: 999px;
+        background: rgba(0, 0, 0, 0.34);
+        color: #fff;
+        font-size: 9px;
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        white-space: nowrap;
+        backdrop-filter: blur(8px);
+      }
+
+      .path-notch {
+        position: absolute;
+        z-index: 1;
+        right: 0;
+        bottom: 0;
+        width: 78px;
+        height: 78px;
+        border-top-left-radius: 48px;
+        background: var(--sp-white);
+      }
+
+      .path-notch::before,
+      .path-notch::after {
+        position: absolute;
+        width: 28px;
+        height: 28px;
+        content: "";
+        background: radial-gradient(circle at top left, transparent 27px, var(--sp-white) 28px);
+      }
+
+      .path-notch::before { right: 0; bottom: 78px; }
+      .path-notch::after { right: 78px; bottom: 0; }
+
+      .path-arrow {
+        position: absolute;
+        z-index: 2;
+        right: 5px;
+        bottom: 5px;
+        display: grid;
+        width: 54px;
+        height: 54px;
+        place-items: center;
+        border-radius: 50%;
+        background: var(--sp-blue);
+        color: var(--sp-white);
+        transition: background 0.3s ease, color 0.3s ease, transform 0.3s ease;
+      }
+
+      .path-arrow svg { width: 19px; height: 19px; }
+
+      .path-card:hover .path-arrow { transform: scale(1.06); background: #5b8dff; }
+
+      .path-card h3 {
+        margin: 16px 0 0;
+        font-family: "DM Sans", sans-serif;
+        font-size: clamp(17px, 1.4vw, 21px);
+        font-weight: 600;
+        letter-spacing: -0.02em;
+        line-height: 1.2;
+      }
+
+      .path-card p {
+        margin: 6px 0 0;
+        color: #5c6b78;
+        font-size: 12.5px;
+        line-height: 1.55;
+      }
+
+      .path-tags {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin: 12px 0 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .path-tags li {
+        padding: 4px 8px;
+        border-radius: 5px;
+        background: #eaf3fb;
+        color: #0d5a94;
+        font-size: 8px;
+        font-weight: 700;
+        letter-spacing: 0.07em;
+        text-transform: uppercase;
+      }
+
+      @media (max-width: 900px) {
+        .showcase__panel { width: min(92vw, 720px); }
+      }
+
+      @media (max-width: 620px) {
+        .showcase { padding-inline: 12px; }
+        .showcase__panel {
+          width: 100%;
+          margin-top: -56px;
+          padding: 38px 20px 34px;
+          border-radius: 28px;
+        }
+        .showcase__paths { grid-template-columns: 1fr; gap: 26px; margin-top: 26px; }
+        .path-cover { aspect-ratio: 16 / 10; }
+        .path-notch { width: 56px; height: 56px; border-top-left-radius: 36px; }
+        .path-notch::before { bottom: 56px; }
+        .path-notch::after { right: 56px; }
+        .path-arrow { width: 44px; height: 44px; }
+        .path-arrow svg { width: 16px; height: 16px; }
+        .path-card h3 { margin-top: 12px; font-size: 17px; }
+        .path-card p { font-size: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page-scroll" aria-hidden="true"><span class="page-scroll__thumb"></span></div>
+    <svg class="clip-defs" width="0" height="0" aria-hidden="true" focusable="false">
+      <defs>
+        <path id="hero-blue-cap" d="M 0 0 H .68 C .68 .02 .66 .04 .64 .05 C .62 .06 .62 .08 .62 .12 H 0 Z" />
+        <clipPath id="hero-blue-edge" clipPathUnits="objectBoundingBox">
+          <use href="#hero-blue-cap" />
+          <path d="M 0 .12 H .62 V .88 H 0 Z" />
+          <use href="#hero-blue-cap" transform="translate(0 1) scale(1 -1)" />
+        </clipPath>
+      </defs>
+    </svg>
+    <main>
+      <section class="hero" aria-labelledby="hero-title">
+      <div class="hero__photo" aria-hidden="true"></div>
+      <div class="hero__shade" aria-hidden="true"></div>
+      <div class="hero__blue" aria-hidden="true"></div>
+
+      <header class="site-header">
+        <a class="brand" href="https://www.galpoes.net/" aria-label="SP Imóveis Industriais — página inicial">
+          <img src="./logo-oficial.png" alt="SP Imóveis Industriais">
+        </a>
+        <div class="header-actions">
+          <a class="header-phone" href="https://wa.me/5511947217145" target="_blank" rel="noopener noreferrer" aria-label="Conversar pelo WhatsApp com SP Imóveis Industriais">
+            <span class="phone-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.6v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.4 19.4 0 0 1-6-6 19.8 19.8 0 0 1-3.1-8.6A2 2 0 0 1 5 1.7h3a2 2 0 0 1 2 1.7c.1 1 .4 2 .7 2.9a2 2 0 0 1-.5 2.1L9 9.6a16 16 0 0 0 5.4 5.4l1.2-1.2a2 2 0 0 1 2.1-.5c.9.3 1.9.6 2.9.7a2 2 0 0 1 1.7 2.6Z"/></svg></span>
+            <span>(11) 94721-7145</span>
+          </a>
+          <details class="menu">
+            <summary aria-label="Abrir menu"><span class="menu-icon" aria-hidden="true"></span></summary>
+            <nav class="menu-panel" aria-label="Atalhos">
+              <a href="https://www.galpoes.net/" target="_blank" rel="noopener noreferrer">Ver imóveis disponíveis</a>
+              <a href="https://wa.me/5511947217145" target="_blank" rel="noopener noreferrer">Falar com um especialista</a>
+            </nav>
+          </details>
+        </div>
+      </header>
+
+      <section class="hero-copy">
+        <p class="eyebrow">São Paulo · Guarulhos · Região</p>
+        <h1 id="hero-title"><span>Encontre o galpão</span><span>certo para sua <span class="rotator" data-words="operação|logística|produção|expansão"><span class="sr-only">operação</span></span></span></h1>
+        <div class="hero-bottom">
+          <p>Galpões industriais e logísticos para alugar ou comprar, com localização e infraestrutura para sua operação.</p>
+          <a class="cta" href="https://www.galpoes.net/" target="_blank" rel="noopener noreferrer">
+            Encontrar meu galpão <span class="cta-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 6C17.265 6 17.52 6.105 17.707 6.293C17.895 6.48 18 6.735 18 7V14C18 14.552 17.552 15 17 15C16.448 15 16 14.552 16 14V9.414L7.70701 17.707C7.31701 18.098 6.68301 18.098 6.29301 17.707C5.90201 17.317 5.90201 16.683 6.29301 16.293L14.586 8H10C9.44801 8 9.00001 7.552 9.00001 7C9.00001 6.448 9.44801 6 10 6H17Z"/></svg></span>
+          </a>
+        </div>
+      </section>
+      <a class="scroll-cue" href="#caminhos">
+        <span>Role para explorar</span>
+        <span aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6" /></svg></span>
+      </a>
+      </section>
+
+      <section class="showcase" id="caminhos" aria-labelledby="showcase-title">
+        <div class="showcase__panel">
+          <div class="showcase__inner">
+            <p class="showcase__eyebrow">Atendimento e imóveis</p>
+            <h2 class="showcase__title" id="showcase-title"><span class="reveal-text">Escolha por onde começar</span></h2>
+
+            <nav class="showcase__paths" aria-label="Outras formas de encontrar um galpão">
+              <a class="path-card path-card--whatsapp" href="https://wa.me/5511947217145" target="_blank" rel="noopener noreferrer">
+                <div class="path-cover">
+                  <div class="path-frame"><img src="./hero-galpao.png" alt="" loading="lazy"></div>
+                  <span class="path-badge">Atendimento direto</span>
+                  <span class="path-notch" aria-hidden="true"></span>
+                  <span class="path-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 6C17.265 6 17.52 6.105 17.707 6.293C17.895 6.48 18 6.735 18 7V14C18 14.552 17.552 15 17 15C16.448 15 16 14.552 16 14V9.414L7.70701 17.707C7.31701 18.098 6.68301 18.098 6.29301 17.707C5.90201 17.317 5.90201 16.683 6.29301 16.293L14.586 8H10C9.44801 8 9.00001 7.552 9.00001 7C9.00001 6.448 9.44801 6 10 6H17Z"/></svg></span>
+                </div>
+                <h3>Converse no WhatsApp</h3>
+                <p>Tire dúvidas e fale com a equipe da SP.</p>
+                <ul class="path-tags"><li>WhatsApp</li><li>Atendimento</li></ul>
+              </a>
+              <a class="path-card path-card--listings" href="https://www.galpoes.net/imoveis" target="_blank" rel="noopener noreferrer">
+                <div class="path-cover">
+                  <div class="path-frame"><img src="./hero-galpao.png" alt="" loading="lazy"></div>
+                  <span class="path-badge">Imóveis disponíveis</span>
+                  <span class="path-notch" aria-hidden="true"></span>
+                  <span class="path-arrow" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M17 6C17.265 6 17.52 6.105 17.707 6.293C17.895 6.48 18 6.735 18 7V14C18 14.552 17.552 15 17 15C16.448 15 16 14.552 16 14V9.414L7.70701 17.707C7.31701 18.098 6.68301 18.098 6.29301 17.707C5.90201 17.317 5.90201 16.683 6.29301 16.293L14.586 8H10C9.44801 8 9.00001 7.552 9.00001 7C9.00001 6.448 9.44801 6 10 6H17Z"/></svg></span>
+                </div>
+                <h3>Explore os galpões</h3>
+                <p>Veja opções para compra ou locação.</p>
+                <ul class="path-tags"><li>Venda</li><li>Locação</li></ul>
+              </a>
+            </nav>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script>
+      (function () {
+        var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        var canAnimate = typeof Element !== 'undefined' && typeof Element.prototype.animate === 'function';
+
+        function glyphRect(el) {
+          var range = document.createRange();
+          range.selectNodeContents(el);
+          return range.getBoundingClientRect();
+        }
+
+        function buildBlocks(host, texts, color) {
+          var base = host.getBoundingClientRect();
+          return texts.map(function (text) {
+            var style = window.getComputedStyle(text);
+            var lineHeight = parseFloat(style.lineHeight) || parseFloat(style.fontSize) * 1.2;
+            var r = glyphRect(text);
+            var height = r.height > lineHeight * 1.6 ? r.height + 4 : lineHeight + 6;
+            var block = document.createElement('span');
+            block.className = 'reveal-block';
+            block.setAttribute('aria-hidden', 'true');
+            block.style.top = (r.top + (r.height - height) / 2 - base.top) + 'px';
+            block.style.left = (r.left - base.left) + 'px';
+            block.style.width = r.width + 'px';
+            block.style.height = height + 'px';
+            block.style.background = color;
+            host.appendChild(block);
+            return { text: text, block: block };
+          });
+        }
+
+        function play(items, options) {
+          items.forEach(function (item, index) {
+            var start = options.delay + index * options.stagger;
+            item.text.style.opacity = '1';
+
+            if (reduce || !canAnimate) {
+              item.block.style.display = 'none';
+              item.text.style.opacity = '1';
+              return;
+            }
+
+            item.block.animate([
+              { transform: 'scaleX(0)', transformOrigin: 'left center', easing: 'cubic-bezier(0.87, 0, 0.13, 1)', offset: 0 },
+              { transform: 'scaleX(1)', transformOrigin: 'left center', easing: 'linear', offset: 0.5 },
+              { transform: 'scaleX(1)', transformOrigin: 'right center', easing: 'cubic-bezier(0.87, 0, 0.13, 1)', offset: 0.5 },
+              { transform: 'scaleX(0)', transformOrigin: 'right center', offset: 1 }
+            ], {
+              duration: options.duration * 2000,
+              delay: start * 1000,
+              fill: 'both'
+            }).finished.then(function () {
+              item.block.remove();
+            }, function () {});
+
+            item.text.animate(
+              [{ opacity: 0 }, { opacity: 1 }],
+              { duration: 1, delay: (start + options.duration * 0.5) * 1000, fill: 'both' }
+            );
+          });
+        }
+
+        function afterFonts(callback) {
+          var called = false;
+          var run = function () { if (!called) { called = true; callback(); } };
+          if (document.fonts && document.fonts.ready && document.fonts.ready.then) {
+            document.fonts.ready.then(run);
+            window.setTimeout(run, 1500);
+          } else {
+            run();
+          }
+        }
+
+        // Hero: palavra em rotação dentro do bloco branco (TextRotate).
+        var rotator = document.querySelector('.rotator');
+        if (rotator) {
+          var words = (rotator.getAttribute('data-words') || '').split('|').filter(Boolean);
+          var srOnly = rotator.querySelector('.sr-only');
+
+          var ghost = document.createElement('span');
+          ghost.className = 'rotator__ghost';
+          ghost.setAttribute('aria-hidden', 'true');
+          ghost.textContent = words[0] || '';
+          rotator.appendChild(ghost);
+
+          var mask = document.createElement('span');
+          mask.className = 'rotator__mask';
+          mask.setAttribute('aria-hidden', 'true');
+
+          var stack = document.createElement('span');
+          stack.className = 'rotator__stack';
+
+          var wordNodes = words.map(function (word, index) {
+            var wordEl = document.createElement('span');
+            wordEl.className = 'rotator__word' + (index === 0 ? ' is-active' : '');
+            var letters = Array.from(word);
+            letters.forEach(function (letter, i) {
+              var charEl = document.createElement('span');
+              charEl.className = 'ch';
+              charEl.style.setProperty('--i', letters.length - 1 - i);
+              charEl.textContent = letter === ' ' ? '\u00a0' : letter;
+              wordEl.appendChild(charEl);
+            });
+            stack.appendChild(wordEl);
+            return wordEl;
+          });
+
+          mask.appendChild(stack);
+          rotator.appendChild(mask);
+
+          // O bloco acompanha a largura da palavra, como no componente de referência.
+          var ghostStyle = window.getComputedStyle(ghost);
+          var pillPad = parseFloat(ghostStyle.paddingLeft) + parseFloat(ghostStyle.paddingRight);
+          var widths = words.map(function (word) {
+            var probe = document.createElement('span');
+            probe.textContent = word;
+            probe.style.cssText = 'position:absolute;top:0;left:0;visibility:hidden;white-space:nowrap;';
+            rotator.appendChild(probe);
+            var width = probe.getBoundingClientRect().width;
+            rotator.removeChild(probe);
+            return Math.ceil(width + pillPad);
+          });
+
+          var setWidth = function (index) {
+            rotator.style.width = widths[index] + 'px';
+          };
+
+          if (!reduce && words.length > 1) {
+            setWidth(0);
+            var current = 0;
+            var EXIT = 650;
+
+            window.setInterval(function () {
+              var previousWord = wordNodes[current];
+              current = (current + 1) % wordNodes.length;
+              var nextWord = wordNodes[current];
+
+              previousWord.classList.remove('is-active');
+              previousWord.classList.add('is-out');
+
+              nextWord.style.setProperty('--enter', EXIT + 'ms');
+              nextWord.classList.add('is-active');
+              setWidth(current);
+              if (srOnly) { srOnly.textContent = words[current]; }
+
+              window.setTimeout(function () {
+                previousWord.classList.add('is-reset');
+                previousWord.classList.remove('is-out');
+                void previousWord.offsetWidth;
+                previousWord.classList.remove('is-reset');
+              }, EXIT + 620);
+            }, 2200);
+          }
+        }
+
+        // Seção: barra azul sobre o título, disparada ao entrar na tela.
+        var sectionTitle = document.getElementById('showcase-title');
+        if (sectionTitle) {
+          var sectionText = sectionTitle.querySelector('.reveal-text');
+          var runSection = function () {
+            var items = buildBlocks(sectionTitle, [sectionText], '#0073c3');
+            play(items, { duration: 0.7, stagger: 0, delay: 0.1 });
+          };
+
+          if (!('IntersectionObserver' in window)) {
+            afterFonts(runSection);
+          } else {
+            var observer = new IntersectionObserver(function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) { observer.disconnect(); afterFonts(runSection); }
+              });
+            }, { threshold: 0.35 });
+            observer.observe(sectionTitle);
+          }
+        }
+      })();
+    </script>
+    <script>
+      (function () {
+        var bar = document.querySelector('.page-scroll');
+        if (!bar) { return; }
+        var thumb = bar.querySelector('.page-scroll__thumb');
+        var ticking = false;
+
+        function update() {
+          ticking = false;
+          var doc = document.documentElement;
+          var view = window.innerHeight;
+          var total = doc.scrollHeight;
+          var max = total - view;
+          var track = view - 16;
+
+          if (max < 40 || track < 80) {
+            bar.classList.remove('is-visible');
+            return;
+          }
+
+          var thumbH = Math.max(48, Math.min(track, Math.round(track * view / total)));
+          var y = Math.round((window.scrollY / max) * (track - thumbH));
+
+          bar.classList.add('is-visible');
+          thumb.style.height = thumbH + 'px';
+          thumb.style.transform = 'translateY(' + y + 'px)';
+        }
+
+        function request() {
+          if (ticking) { return; }
+          ticking = true;
+          window.requestAnimationFrame(update);
+        }
+
+        window.addEventListener('scroll', request, { passive: true });
+        window.addEventListener('resize', request);
+        window.addEventListener('load', request);
+        if (document.fonts && document.fonts.ready) { document.fonts.ready.then(request); }
+        if ('ResizeObserver' in window) { new ResizeObserver(request).observe(document.body); }
+        update();
+
+        // Arrastar a barra rola a página, como a nativa.
+        var dragging = false;
+
+        function scrollToInstant(value) {
+          var root = document.documentElement;
+          var previous = root.style.scrollBehavior;
+          root.style.scrollBehavior = 'auto';
+          window.scrollTo(0, value);
+          root.style.scrollBehavior = previous;
+        }
+
+        function scrollFromPoint(clientY) {
+          var rect = bar.getBoundingClientRect();
+          var thumbH = thumb.offsetHeight;
+          var usable = rect.height - thumbH;
+          if (usable <= 0) { return; }
+          var ratio = (clientY - rect.top - thumbH / 2) / usable;
+          ratio = Math.max(0, Math.min(1, ratio));
+          var max = document.documentElement.scrollHeight - window.innerHeight;
+          scrollToInstant(Math.round(ratio * max));
+        }
+
+        bar.addEventListener('pointerdown', function (event) {
+          dragging = true;
+          bar.classList.add('is-dragging');
+          if (bar.setPointerCapture) { bar.setPointerCapture(event.pointerId); }
+          scrollFromPoint(event.clientY);
+          event.preventDefault();
+        });
+
+        bar.addEventListener('pointermove', function (event) {
+          if (dragging) { scrollFromPoint(event.clientY); }
+        });
+
+        function stopDrag() {
+          dragging = false;
+          bar.classList.remove('is-dragging');
+        }
+
+        bar.addEventListener('pointerup', stopDrag);
+        bar.addEventListener('pointercancel', stopDrag);
+
+        // Rolagem com inércia na roda do mouse e no trackpad.
+        var canSmooth = window.matchMedia('(prefers-reduced-motion: no-preference)').matches
+          && window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+        if (canSmooth) {
+          var target = window.scrollY;
+          var frame = null;
+
+          function maxScroll() {
+            return Math.max(0, document.documentElement.scrollHeight - window.innerHeight);
+          }
+
+          function glide() {
+            var diff = target - window.scrollY;
+            if (Math.abs(diff) < 0.5) {
+              frame = null;
+              return;
+            }
+            scrollToInstant(window.scrollY + diff * 0.14);
+            frame = window.requestAnimationFrame(glide);
+          }
+
+          function push() {
+            if (frame === null) { frame = window.requestAnimationFrame(glide); }
+          }
+
+          window.addEventListener('wheel', function (event) {
+            if (event.ctrlKey || event.defaultPrevented) { return; }
+            if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) { return; }
+
+            var delta = event.deltaY;
+            if (event.deltaMode === 1) { delta *= 16; }
+            else if (event.deltaMode === 2) { delta *= window.innerHeight; }
+            if (!delta) { return; }
+
+            target = Math.max(0, Math.min(maxScroll(), target + delta));
+            event.preventDefault();
+            push();
+          }, { passive: false });
+
+          window.addEventListener('scroll', function () {
+            if (frame === null) { target = window.scrollY; }
+          }, { passive: true });
+
+          window.addEventListener('resize', function () {
+            target = Math.min(target, maxScroll());
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>
